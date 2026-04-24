@@ -31,7 +31,7 @@ public class RequestItemGeneratorScheduler {
 
     @Scheduled(fixedDelayString = "${pipeline.scheduler.fixed-delay-ms:5000}")
     public void execute() {
-        log.info("Scheduled start");
+        log.info("Request Scheduled start");
         if (!running.compareAndSet(false, true)) {
             return;
         }
@@ -44,7 +44,7 @@ public class RequestItemGeneratorScheduler {
             }
         } finally {
             running.set(false);
-            log.info("Scheduled end");
+            log.info("Request Scheduled end");
         }
     }
 
