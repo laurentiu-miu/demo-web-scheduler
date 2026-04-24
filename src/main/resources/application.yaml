@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: demo-web-scheduler
+  mvc:
+    apiversion:
+      enabled: true
+      use:
+        path-segment: 1
+  datasource:
+    url: jdbc:postgresql://localhost:5432/demo_web_scheduler_db
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      schema: demo
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        order_inserts: true
+        order_updates: true
+        jdbc.batch_size: 50
+        generate_statistics: false
+
+springdoc:
+  packages-to-scan:
+    - com.example
+  paths-to-match:
+    - /api/**
+  swagger-ui:
+    path: /doc/swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
