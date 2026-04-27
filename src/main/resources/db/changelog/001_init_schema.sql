@@ -1,5 +1,8 @@
+--liquibase formatted sql
+
 --changeset laur:0-enable-extension
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+
 
 --changeset laur:1-create-request
 CREATE TABLE request
@@ -18,7 +21,9 @@ CREATE TABLE request_status
     status     VARCHAR(50) NOT NULL,
     CONSTRAINT uq_request_status UNIQUE (request_id, status),
     CONSTRAINT fk_request_status_request
-        FOREIGN KEY (request_id) REFERENCES request (id)
+        FOREIGN KEY (request_id)
+            REFERENCES request (id)
+            ON DELETE CASCADE
 );
 
 
@@ -29,7 +34,9 @@ CREATE TABLE item
     request_id UUID NOT NULL,
     value      INT  NOT NULL,
     CONSTRAINT fk_item_request
-        FOREIGN KEY (request_id) REFERENCES request (id)
+        FOREIGN KEY (request_id)
+            REFERENCES request (id)
+            ON DELETE CASCADE
 );
 
 
@@ -40,7 +47,9 @@ CREATE TABLE analytics
     request_id UUID   NOT NULL,
     result     BIGINT NOT NULL,
     CONSTRAINT fk_analytics_request
-        FOREIGN KEY (request_id) REFERENCES request (id)
+        FOREIGN KEY (request_id)
+            REFERENCES request (id)
+            ON DELETE CASCADE
 );
 
 
@@ -50,5 +59,7 @@ CREATE TABLE analytics_items
     analytics_id UUID NOT NULL,
     item_id      UUID NOT NULL,
     CONSTRAINT fk_analytics_items_analytics
-        FOREIGN KEY (analytics_id) REFERENCES analytics (id)
+        FOREIGN KEY (analytics_id)
+            REFERENCES analytics (id)
+            ON DELETE CASCADE
 );

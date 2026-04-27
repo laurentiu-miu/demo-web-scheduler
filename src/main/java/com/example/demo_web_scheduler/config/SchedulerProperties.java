@@ -8,7 +8,7 @@ import org.springframework.context.annotation.Configuration;
 @ConfigurationProperties(prefix = "pipeline.scheduler")
 @Data
 public class SchedulerProperties {
-    private int batchSize = 5;
+    private int batchSize = 2;
     private long fixedDelayMs = 5000;
     private long itemDelayMs = 2000;
 }

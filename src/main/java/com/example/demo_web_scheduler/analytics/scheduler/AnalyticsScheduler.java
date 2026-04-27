@@ -37,7 +37,6 @@ public class AnalyticsScheduler {
 
     @Scheduled(fixedDelayString = "${pipeline.scheduler.fixed-delay-ms:5000}")
     public void execute() {
-        log.info("Analytics Scheduled start");
         if (!running.compareAndSet(false, true)) {
             return;
         }
@@ -48,7 +47,6 @@ public class AnalyticsScheduler {
             }
         } finally {
             running.set(false);
-            log.info("Analytics Scheduled end");
         }
     }
 

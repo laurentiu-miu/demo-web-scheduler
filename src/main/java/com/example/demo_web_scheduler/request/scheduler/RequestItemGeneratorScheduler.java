@@ -31,7 +31,6 @@ public class RequestItemGeneratorScheduler {
 
     @Scheduled(fixedDelayString = "${pipeline.scheduler.fixed-delay-ms:5000}")
     public void execute() {
-        log.info("Request Scheduled start");
         if (!running.compareAndSet(false, true)) {
             return;
         }
@@ -44,14 +43,12 @@ public class RequestItemGeneratorScheduler {
             }
         } finally {
             running.set(false);
-            log.info("Request Scheduled end");
         }
     }
 
     private boolean processNextBatch() {
         return Boolean.TRUE.equals(transactionTemplate.execute(status -> {
             List<Request> batch = claimNextBatch();
-            log.info("Scheduled batch:{}",batch.size());
             if (batch.isEmpty()) {
                 return false;
             }
