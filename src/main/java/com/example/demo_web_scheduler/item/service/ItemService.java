@@ -27,7 +27,7 @@ public class ItemService {
             Thread.currentThread().interrupt();
             throw new IllegalStateException("Item processing interrupted", e);
         }
-        Item item = new Item(UuidCreator.getTimeOrderedEpoch(), requestId, value);
+        Item item = new Item(requestId, value);
         itemRepository.save(item);
     }
 }

@@ -1,5 +1,6 @@
 package com.example.demo_web_scheduler.item.model;
 
+import com.example.demo_web_scheduler.integration.hibernate.GeneratedUuidV7;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -16,7 +17,13 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Item {
+    public Item(UUID requestId, int value) {
+        this.requestId = requestId;
+        this.value = value;
+    }
+
     @Id
+    @GeneratedUuidV7
     @Column(name = "id", nullable = false, updatable = false)
     private UUID id;
 

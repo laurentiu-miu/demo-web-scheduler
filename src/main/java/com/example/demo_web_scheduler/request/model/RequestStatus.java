@@ -1,5 +1,6 @@
 package com.example.demo_web_scheduler.request.model;
 
+import com.example.demo_web_scheduler.integration.hibernate.GeneratedUuidV7;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -18,7 +19,13 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 public class RequestStatus {
+    public RequestStatus(UUID requestId, RequestStatusType status) {
+        this.requestId = requestId;
+        this.status = status;
+    }
+
     @Id
+    @GeneratedUuidV7
     @Column(name = "id", nullable = false, updatable = false)
     private UUID id;
 

@@ -10,7 +10,6 @@ import com.example.demo_web_scheduler.request.model.RequestStatus;
 import com.example.demo_web_scheduler.request.model.RequestStatusType;
 import com.example.demo_web_scheduler.request.repository.RequestRepository;
 import com.example.demo_web_scheduler.request.repository.RequestStatusRepository;
-import com.github.f4b6a3.uuid.UuidCreator;
 import lombok.AllArgsConstructor;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -76,8 +75,8 @@ public class AnalyticsScheduler {
                 .map(Item::getId)
                 .collect(Collectors.toList());
 
-        Analytics analytics = new Analytics(UuidCreator.getTimeOrderedEpoch(), request.getId(), result, itemIds);
+        Analytics analytics = new Analytics(request.getId(), result, itemIds);
         analyticsRepository.save(analytics);
-        statusRepository.save(new RequestStatus(UuidCreator.getTimeOrderedEpoch(), request.getId(), RequestStatusType.ANALYTICS_CREATED));
+        statusRepository.save(new RequestStatus(request.getId(), RequestStatusType.ANALYTICS_CREATED));
     }
 }

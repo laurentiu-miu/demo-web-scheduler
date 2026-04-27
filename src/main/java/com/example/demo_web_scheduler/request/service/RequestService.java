@@ -20,17 +20,14 @@ public class RequestService {
     @Transactional
     public CreateRequestResponse create(CreateRequestRequest req) {
 
-        var requestId = UuidCreator.getTimeOrderedEpoch();
-
-        var request = new Request(requestId, req.min(), req.max());
+        var request = new Request(req.min(), req.max());
         requestRepo.save(request);
 
         var status = new RequestStatus(
-                UuidCreator.getTimeOrderedEpoch(),
-                requestId,
+                request.getId(),
                 RequestStatusType.REQUEST_CREATED
         );
         statusRepo.save(status);
-        return new CreateRequestResponse(requestId);
+        return new CreateRequestResponse(request.getId());
     }
 }

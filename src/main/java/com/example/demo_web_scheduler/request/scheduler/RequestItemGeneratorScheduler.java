@@ -68,6 +68,6 @@ public class RequestItemGeneratorScheduler {
             itemService.createItem(request.getId(), value);
         }
         log.info("Scheduled request:{} items:{}",request.getId(), request.getMax() - request.getMin());
-        statusRepository.save(new RequestStatus(UuidCreator.getTimeOrderedEpoch(), request.getId(), RequestStatusType.ITEMS_GENERATED));
+        statusRepository.save(new RequestStatus(request.getId(), RequestStatusType.ITEMS_GENERATED));
     }
 }
